@@ -197,3 +197,38 @@ Webchat Yew ini bertindak sebagai websocket client: saat app load, koneksi dibuk
 
 ### Screenshot
 ![Experiment 3.1](images/experiment-3-1.png)
+
+## Experiment 3.2
+
+### Apa yang dilakukan
+- Menambahkan tampilan kreatif pada webclient:
+  - Header baru: **Rust Relay Room**.
+  - Welcome sentence yang lebih ramah.
+  - Styling custom (`style.css`) untuk background, panel, composer, dan message bubble.
+  - Ikon `💬` pada item pesan.
+- Tetap mempertahankan behavior chat realtime.
+
+### Cara menjalankan
+```bash
+cd yew-chat
+trunk serve
+```
+
+### Expected result
+UI webchat tampil lebih menarik dan tetap bisa kirim/terima pesan websocket seperti sebelumnya.
+
+### Refleksi
+Perubahan UI meningkatkan UX karena struktur informasi lebih jelas (hero + chat card), area pesan lebih nyaman dibaca, dan identitas visual aplikasi terasa lebih kuat. File yang dimodifikasi: `yew-chat/src/main.rs`, `yew-chat/index.html`, dan `yew-chat/style.css`.
+
+### Screenshot
+![Experiment 3.2](images/experiment-3-2.png)
+
+## Daftar Commit (Exact)
+- Experiment 1.1: Original timer from the book
+- Experiment 1.2: Understanding how it works.
+- Experiment 1.3: Multiple Spawn and removing drop
+- Experiment 2.1: Original code, and how it run
+- Experiment 2.2: Modifying port
+- Experiment 2.3: Small changes, add IP and Port
+- Experiment 3.1: Original code
+- Experiment 3.2: Be Creative!

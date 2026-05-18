@@ -57,16 +57,21 @@ fn app() -> Html {
     };
 
     html! {
-        <main>
-            <h1>{ "Yew Chat Client" }</h1>
-            <p>{ format!("Websocket: {WS_URL}") }</p>
-            <form onsubmit={onsubmit}>
-                <input value={(*input).clone()} oninput={oninput} placeholder="Type message..." />
-                <button type="submit">{ "Send" }</button>
-            </form>
-            <ul>
-                { for messages.iter().map(|msg| html! { <li>{ msg }</li> }) }
-            </ul>
+        <main class="app-shell">
+            <section class="hero">
+                <h1>{ "Rust Relay Room" }</h1>
+                <p>{ "Selamat datang di webchat async. Ketik pesan dan lihat broadcast berjalan realtime." }</p>
+                <small>{ format!("Connected endpoint: {WS_URL}") }</small>
+            </section>
+            <section class="chat-card">
+                <form class="composer" onsubmit={onsubmit}>
+                    <input value={(*input).clone()} oninput={oninput} placeholder="Say something to the room..." />
+                    <button type="submit">{ "Send" }</button>
+                </form>
+                <ul class="messages">
+                    { for messages.iter().map(|msg| html! { <li>{ format!("💬 {msg}") }</li> }) }
+                </ul>
+            </section>
         </main>
     }
 }
