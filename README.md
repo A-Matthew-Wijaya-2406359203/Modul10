@@ -108,3 +108,31 @@ Alur dasarnya: client kirim message ke server, lalu server menaruh message ke br
 
 ### Screenshot
 ![Experiment 2.1](images/experiment-2-1.png)
+
+## Experiment 2.2
+
+### Apa yang dilakukan
+- Mengubah port websocket dari `2000` menjadi `8080`.
+- Perubahan ada di `broadcast-chat/src/main.rs` pada:
+  - `WS_ADDR`
+  - `WS_URL`
+
+### Cara menjalankan
+```bash
+cd broadcast-chat
+cargo run -- server
+```
+Lalu di terminal lain:
+```bash
+cd broadcast-chat
+cargo run -- client
+```
+
+### Expected result
+Chat tetap berjalan normal, tetapi sekarang menggunakan `ws://127.0.0.1:8080`.
+
+### Refleksi
+Server dan client wajib memakai port yang sama karena client harus terhubung ke socket yang benar. Aplikasi ini menggunakan protocol websocket (`ws://`), dan URL websocket didefinisikan pada konstanta `WS_URL`.
+
+### Screenshot
+![Experiment 2.2](images/experiment-2-2.png)

@@ -5,8 +5,8 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::broadcast;
 use tokio_tungstenite::{accept_async, connect_async, tungstenite::Message};
 
-const WS_ADDR: &str = "127.0.0.1:2000";
-const WS_URL: &str = "ws://127.0.0.1:2000";
+const WS_ADDR: &str = "127.0.0.1:8080";
+const WS_URL: &str = "ws://127.0.0.1:8080";
 
 #[tokio::main]
 async fn main() {
