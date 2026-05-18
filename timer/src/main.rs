@@ -115,12 +115,14 @@ impl TimerFuture {
 fn main() {
     let (executor, spawner) = new_executor_and_spawner();
 
-    spawner.spawn(async {
-        println!("Matthew's Computer: howdy!");
-        TimerFuture::new(Duration::new(2, 0)).await;
-        println!("Matthew's Computer: done!");
-    });
     println!("Matthew's Computer: hey hey");
+    for task_id in 1..=3 {
+        spawner.spawn(async move {
+            println!("Matthew's Computer: Task {task_id} howdy");
+            TimerFuture::new(Duration::new(task_id as u64, 0)).await;
+            println!("Matthew's Computer: Task {task_id} done");
+        });
+    }
 
     drop(spawner);
     executor.run();

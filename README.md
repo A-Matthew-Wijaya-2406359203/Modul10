@@ -53,3 +53,30 @@ Urutan umum output:
 
 ### Screenshot
 ![Experiment 1.2](images/experiment-1-2.png)
+
+## Experiment 1.3
+
+### Apa yang dilakukan
+- Mengubah program agar melakukan `spawn` untuk beberapa task sekaligus (`Task 1`, `Task 2`, `Task 3`).
+- Setiap task punya delay berbeda agar terlihat asynchronous scheduling.
+- Menjaga `drop(spawner)` di kode final agar program terminate dengan benar.
+- Menguji juga versi tanpa `drop(spawner)` untuk melihat efek executor menunggu terus.
+
+### Cara menjalankan
+```bash
+cd timer
+cargo run
+```
+
+### Expected result
+- Dengan multiple spawn, semua task mencetak `howdy`, lalu `done` sesuai delay.
+- Dengan `drop(spawner)`, executor selesai secara natural setelah queue task habis.
+- Tanpa `drop(spawner)`, receiver pada executor tetap menunggu karena channel belum ditutup.
+
+### Refleksi
+`spawner` bertugas memasukkan `future/task` ke task queue. `executor` bertugas mengambil task dari queue dan mem-`poll` future sampai `Ready`. Proses `spawn` berarti mendaftarkan unit kerja async ke sistem eksekusi. Relasinya: spawned futures masuk antrean melalui `spawner`, lalu dieksekusi bertahap oleh `executor`. `drop(spawner)` menutup sisi pengirim channel ketika tidak ada task baru lagi, sehingga `executor` tahu kapan harus berhenti menunggu.
+
+### Screenshot
+![Experiment 1.3 Multiple Spawn](images/experiment-1-3-multiple-spawn.png)
+![Experiment 1.3 Without Drop](images/experiment-1-3-without-drop.png)
+![Experiment 1.3 With Drop](images/experiment-1-3-with-drop.png)
