@@ -162,3 +162,38 @@ IP dan port pengirim membantu debugging, tracing koneksi, dan membedakan sumber 
 
 ### Screenshot
 ![Experiment 2.3](images/experiment-2-3.png)
+
+## Experiment 3.1
+
+### Apa yang dilakukan
+- Menambahkan webclient chat berbasis Yew pada folder `yew-chat/`.
+- Client terkoneksi ke websocket server di `ws://127.0.0.1:8080`.
+- Menyediakan form kirim pesan dan daftar pesan masuk di browser.
+
+### Required tools
+- Rust + `wasm32-unknown-unknown` target
+- `trunk`
+
+### Cara menjalankan websocket server
+```bash
+cd broadcast-chat
+cargo run -- server
+```
+
+### Cara menjalankan Yew webclient
+```bash
+cd yew-chat
+trunk serve
+```
+
+### Cara membuka di browser
+Buka URL yang ditampilkan `trunk` (biasanya `http://127.0.0.1:8080` atau port lain yang tersedia).
+
+### Expected result
+Halaman webchat tampil di browser, input pesan bisa dipakai, dan pesan dari websocket server bisa muncul di area list.
+
+### Refleksi
+Webchat Yew ini bertindak sebagai websocket client: saat app load, koneksi dibuka ke server; saat user submit pesan, client mengirim text ke server; saat server broadcast text, client menerima stream message dan merender ulang UI.
+
+### Screenshot
+![Experiment 3.1](images/experiment-3-1.png)

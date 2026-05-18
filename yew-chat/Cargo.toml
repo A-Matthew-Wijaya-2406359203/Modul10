@@ -4,3 +4,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+futures-util = "0.3"
+gloo-net = "0.6"
+gloo-utils = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["HtmlInputElement"] }
+yew = { version = "0.21", features = ["csr"] }
