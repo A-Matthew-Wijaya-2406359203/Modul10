@@ -1,7 +1,5 @@
 # Module 10 - Asynchronous Programming
 
-**Signature:** Matthew's Computer
-
 ## Overview Singkat
 
 Async programming memungkinkan program menangani banyak pekerjaan tanpa harus menunggu satu proses selesai dulu secara blocking. Di Rust, konsep utama yang sering dipakai adalah `future`, `task`, `executor`, dan `spawner`.
@@ -79,7 +77,6 @@ cargo run
 ### Screenshot
 ![Experiment 1.3 Multiple Spawn](images/experiment-1-3-multiple-spawn.png)
 ![Experiment 1.3 Without Drop](images/experiment-1-3-without-drop.png)
-![Experiment 1.3 With Drop](images/experiment-1-3-with-drop.png)
 
 ## Experiment 2.1
 
@@ -222,13 +219,3 @@ Perubahan UI meningkatkan UX karena struktur informasi lebih jelas (hero + chat 
 
 ### Screenshot
 ![Experiment 3.2](images/experiment-3-2.png)
-
-## Daftar Commit (Exact)
-- Experiment 1.1: Original timer from the book
-- Experiment 1.2: Understanding how it works.
-- Experiment 1.3: Multiple Spawn and removing drop
-- Experiment 2.1: Original code, and how it run
-- Experiment 2.2: Modifying port
-- Experiment 2.3: Small changes, add IP and Port
-- Experiment 3.1: Original code
-- Experiment 3.2: Be Creative!
