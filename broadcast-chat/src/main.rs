@@ -44,6 +44,10 @@ async fn handle_connection(
     tx: broadcast::Sender<String>,
     mut rx: broadcast::Receiver<String>,
 ) {
+    let peer_addr = stream
+        .peer_addr()
+        .map(|addr| addr.to_string())
+        .unwrap_or_else(|_| "unknown".to_string());
     let ws_stream = accept_async(stream)
         .await
         .expect("websocket handshake failed");
@@ -61,7 +65,8 @@ async fn handle_connection(
     let mut recv_task = tokio::spawn(async move {
         while let Some(Ok(message)) = ws_receiver.next().await {
             if let Message::Text(text) = message {
-                let _ = tx_recv.send(text);
+                let formatted = format!("From {peer_addr}: {text}");
+                let _ = tx_recv.send(formatted);
             }
         }
     });

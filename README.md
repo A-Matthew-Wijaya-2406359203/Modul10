@@ -136,3 +136,29 @@ Server dan client wajib memakai port yang sama karena client harus terhubung ke 
 
 ### Screenshot
 ![Experiment 2.2](images/experiment-2-2.png)
+
+## Experiment 2.3
+
+### Apa yang dilakukan
+- Mengubah format pesan broadcast menjadi menyertakan sender IP dan port.
+- Format baru: `From <ip:port>: <message>`.
+- Perubahan utama ada di `broadcast-chat/src/main.rs` pada fungsi `handle_connection`, tepatnya saat server menerima text dari client dan sebelum broadcast.
+
+### Cara menjalankan
+```bash
+cd broadcast-chat
+cargo run -- server
+```
+Lalu jalankan beberapa client:
+```bash
+cargo run -- client
+```
+
+### Expected result
+Setiap client menerima pesan dengan identitas pengirim, misalnya: `From 127.0.0.1:54321: hello`.
+
+### Refleksi
+IP dan port pengirim membantu debugging, tracing koneksi, dan membedakan sumber pesan saat banyak client aktif. Flow-nya: client kirim text ke server, server format ulang dengan `peer_addr`, lalu server broadcast ke semua client melalui channel.
+
+### Screenshot
+![Experiment 2.3](images/experiment-2-3.png)
