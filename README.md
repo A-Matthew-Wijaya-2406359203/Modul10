@@ -80,3 +80,31 @@ cargo run
 ![Experiment 1.3 Multiple Spawn](images/experiment-1-3-multiple-spawn.png)
 ![Experiment 1.3 Without Drop](images/experiment-1-3-without-drop.png)
 ![Experiment 1.3 With Drop](images/experiment-1-3-with-drop.png)
+
+## Experiment 2.1
+
+### Apa yang dilakukan
+- Menambahkan aplikasi `broadcast-chat/` berbasis websocket dengan mode `server` dan `client`.
+- Server menerima banyak client dan broadcast setiap pesan text ke semua client yang terhubung.
+
+### Cara menjalankan
+Terminal 1 (server):
+```bash
+cd broadcast-chat
+cargo run -- server
+```
+
+Terminal 2, 3, 4 (3 client):
+```bash
+cd broadcast-chat
+cargo run -- client
+```
+
+### Expected result
+Saat satu client mengirim text, client lain menerima text tersebut karena server melakukan broadcast ke semua koneksi aktif.
+
+### Refleksi
+Alur dasarnya: client kirim message ke server, lalu server menaruh message ke broadcast channel, dan setiap koneksi client mengambil message dari channel tersebut untuk ditampilkan. Ini memperlihatkan pola one-to-many communication.
+
+### Screenshot
+![Experiment 2.1](images/experiment-2-1.png)
